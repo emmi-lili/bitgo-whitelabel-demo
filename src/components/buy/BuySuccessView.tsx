@@ -5,13 +5,16 @@ import { CheckIcon } from '../send/icons'
 export default function BuySuccessView({
   asset,
   amount,
+  mode = 'buy',
   play,
 }: {
   asset: SendAsset
   amount: number
+  mode?: 'buy' | 'sell'
   play: boolean
 }) {
-  const receive = (amount / asset.price).toLocaleString('en-US', { maximumFractionDigits: 6 })
+  const cryptoQty = (amount / asset.price).toLocaleString('en-US', { maximumFractionDigits: 6 })
+  const isBuy = mode === 'buy'
 
   return (
     <div className="flex flex-col items-center text-center px-6 pt-20">
@@ -23,15 +26,17 @@ export default function BuySuccessView({
         </div>
       </div>
 
-      <h2 className="text-[24px] font-extrabold text-neutral-900 tracking-tight">¡Compra realizada!</h2>
+      <h2 className="text-[24px] font-extrabold text-neutral-900 tracking-tight">
+        {isBuy ? '¡Compra realizada!' : '¡Venta realizada!'}
+      </h2>
       <p className="text-[14px] text-neutral-500 mt-2">
-        Compraste{' '}
+        {isBuy ? 'Compraste' : 'Vendiste'}{' '}
         <span className="font-bold text-neutral-900">
-          {receive} {asset.symbol}
+          {cryptoQty} {asset.symbol}
         </span>
       </p>
       <p className="text-[12.5px] text-neutral-400 mt-1.5">
-        Pagaste {formatCurrency(amount)} · {asset.network}
+        {isBuy ? 'Pagaste' : 'Recibiste'} {formatCurrency(amount)} · {asset.network}
       </p>
     </div>
   )

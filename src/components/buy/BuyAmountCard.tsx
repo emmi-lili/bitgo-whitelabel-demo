@@ -20,17 +20,20 @@ export default function BuyAmountCard({
   onChange,
   cashBalance,
   insufficient,
+  mode = 'buy',
 }: {
   asset: SendAsset
   value: string
   onChange: (value: string) => void
   cashBalance: number
   insufficient: boolean
+  mode?: 'buy' | 'sell'
 }) {
   const [activePct, setActivePct] = useState<number | null>(null)
 
   const amount = parseFloat(value) || 0
-  const receive = (amount / asset.price).toLocaleString('en-US', { maximumFractionDigits: 6 })
+  const cryptoQty = (amount / asset.price).toLocaleString('en-US', { maximumFractionDigits: 6 })
+  const isBuy = mode === 'buy'
 
   const onInput = (raw: string) => {
     onChange(sanitizeAmount(raw))
@@ -45,7 +48,7 @@ export default function BuyAmountCard({
   return (
     <section className="bg-white rounded-3xl p-5 analytics-card border border-gray-100 flex flex-col items-center text-center">
       <label htmlFor="buyAmount" className="text-[12px] font-bold text-neutral-400 tracking-wider uppercase">
-        Pagas
+        {isBuy ? 'Pagas' : 'Recibes'}
       </label>
 
       {/* Editable amount */}
@@ -71,21 +74,21 @@ export default function BuyAmountCard({
         />
       </div>
 
-      {/* You receive */}
+      {/* Counterpart amount */}
       <div className="inline-flex items-center space-x-1.5 bg-[#F6F7FA] px-3 py-1 rounded-full text-xs font-semibold text-neutral-600">
         <span>
-          Recibes ≈ {receive} {asset.symbol}
+          {isBuy ? 'Recibes' : 'Vendes'} ≈ {cryptoQty} {asset.symbol}
         </span>
       </div>
 
       {/* Balance / insufficient funds */}
       {insufficient ? (
         <p className="text-[12.5px] font-semibold text-red-500 mt-3">
-          Fondos insuficientes · Saldo {formatCurrency(cashBalance)}
+          Fondos insuficientes · Disponible {formatCurrency(cashBalance)}
         </p>
       ) : (
         <p className="text-[12.5px] font-medium text-neutral-500 mt-3">
-          Saldo disponible{' '}
+          {isBuy ? 'Saldo disponible' : 'Valor disponible'}{' '}
           <span className="font-semibold text-neutral-800">{formatCurrency(cashBalance)}</span>
         </p>
       )}
