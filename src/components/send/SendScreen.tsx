@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { assets, recipients, truncateAddress } from '../../data/send'
 import type { SendAsset, Recipient } from '../../data/send'
+import { useTransactions } from '../../context/TransactionsContext'
 import Panel from '../Panel'
 import SendNav from './SendNav'
 import PrimaryButton from './PrimaryButton'
@@ -16,6 +17,7 @@ type Step = 'form' | 'review' | 'success'
 const STEPS: Step[] = ['form', 'review', 'success']
 
 export default function SendScreen({ onClose }: { onClose: () => void }) {
+  const { addTransaction } = useTransactions()
   const [asset, setAsset] = useState<SendAsset>(assets[0])
   const [recipient, setRecipient] = useState<Recipient | null>(recipients[0])
   const [address, setAddress] = useState(truncateAddress(recipients[0].address))
@@ -39,6 +41,12 @@ export default function SendScreen({ onClose }: { onClose: () => void }) {
     if (sending) return
     setSending(true)
     window.setTimeout(() => {
+      const usd = amount * asset.price
+      addTransaction({
+        title: recipient ? `Envío a ${recipient.name}` : `Envío ${asset.symbol}`,
+        amount: Math.round(usd * 100) / 100,
+        direction: 'out',
+      })
       setSending(false)
       setStep('success')
     }, 1300)
