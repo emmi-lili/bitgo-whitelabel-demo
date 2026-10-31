@@ -1,7 +1,9 @@
-import { transactions } from '../data/mock'
+import { useTransactions } from '../context/TransactionsContext'
 import TransactionItem from './TransactionItem'
 
 export default function Transactions() {
+  const { transactions } = useTransactions()
+
   return (
     <section className="px-6 pt-3 pb-6">
       {/* Header row */}

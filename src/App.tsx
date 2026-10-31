@@ -1,5 +1,10 @@
 import AppShell from './components/AppShell'
+import { TransactionsProvider } from './context/TransactionsContext'
 
 export default function App() {
-  return <AppShell />
+  return (
+    <TransactionsProvider>
+      <AppShell />
+    </TransactionsProvider>
+  )
 }
