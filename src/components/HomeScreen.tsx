@@ -1,3 +1,4 @@
+import type { Contact } from '../data/mock'
 import Panel from './Panel'
 import WalletHeader from './WalletHeader'
 import BalanceHero from './BalanceHero'
@@ -10,17 +11,21 @@ export default function HomeScreen({
   onSend,
   onReceive,
   onBuy,
+  onQuickSend,
+  onQuickSendAdd,
 }: {
   onSend: () => void
   onReceive: () => void
   onBuy: () => void
+  onQuickSend: (contact: Contact) => void
+  onQuickSendAdd: () => void
 }) {
   return (
     <Panel header={<WalletHeader />}>
       <BalanceHero />
       <ActionButtons onSend={onSend} onReceive={onReceive} onBuy={onBuy} />
       <ReferralBanner />
-      <QuickSend />
+      <QuickSend onSelectContact={onQuickSend} onAdd={onQuickSendAdd} />
       <Transactions />
     </Panel>
   )
