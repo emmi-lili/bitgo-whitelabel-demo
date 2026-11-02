@@ -44,11 +44,13 @@ export default function ReviewSummary({
       <div className="bg-white rounded-3xl px-4 analytics-card border border-gray-100 divide-y divide-gray-100">
         <Row label="Para">
           {recipient && (
-            <img
-              src={recipient.avatar}
-              alt=""
-              className="w-5 h-5 rounded-full object-cover"
-            />
+            <span className="w-5 h-5 rounded-full overflow-hidden shrink-0">
+              <img
+                src={recipient.avatar}
+                alt=""
+                className={`w-full h-full object-cover object-center${recipient.avatarClass ? ` ${recipient.avatarClass}` : ''}`}
+              />
+            </span>
           )}
           <span className="truncate">{recipient ? recipient.name : 'Dirección'}</span>
         </Row>

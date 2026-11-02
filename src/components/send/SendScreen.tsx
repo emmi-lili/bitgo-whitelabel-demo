@@ -41,10 +41,9 @@ export default function SendScreen({ onClose }: { onClose: () => void }) {
     if (sending) return
     setSending(true)
     window.setTimeout(() => {
-      const usd = amount * asset.price
       addTransaction({
         title: recipient ? `Envío a ${recipient.name}` : `Envío ${asset.symbol}`,
-        amount: Math.round(usd * 100) / 100,
+        amount: Math.round(amount * 100) / 100,
         direction: 'out',
       })
       setSending(false)

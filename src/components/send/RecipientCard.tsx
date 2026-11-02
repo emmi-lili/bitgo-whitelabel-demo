@@ -38,7 +38,7 @@ function SendAvatar({
               alt={recipient.name}
               src={recipient.avatar}
               onError={() => setFailed(true)}
-              className={`w-full h-full rounded-full object-cover${selected ? ' grayscale' : ''}`}
+              className={`w-full h-full rounded-full object-cover object-center${recipient.avatarClass ? ` ${recipient.avatarClass}` : ''}`}
             />
           )}
         </div>
