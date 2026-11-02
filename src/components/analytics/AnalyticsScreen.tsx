@@ -2,7 +2,7 @@ import Panel from '../Panel'
 import AnalyticsHeader from './AnalyticsHeader'
 import PortfolioCard from './PortfolioCard'
 import AssetAllocation from './AssetAllocation'
-import SpendingCategories from './SpendingCategories'
+import AssetHoldings from './AssetHoldings'
 
 export default function AnalyticsScreen() {
   return (
@@ -10,7 +10,7 @@ export default function AnalyticsScreen() {
       <main className="px-4 space-y-3.5 mt-1">
         <PortfolioCard />
         <AssetAllocation />
-        <SpendingCategories />
+        <AssetHoldings />
       </main>
     </Panel>
   )

@@ -24,7 +24,7 @@ export interface ChartRange {
   labels: string[]
 }
 
-const jun = (d: number) => `${String(d).padStart(2, '0')} JUN`
+const oct = (d: number) => `${String(d).padStart(2, '0')} OCT`
 
 export const chartRanges: ChartRange[] = [
   {
@@ -33,9 +33,9 @@ export const chartRanges: ChartRange[] = [
     darkFrom: 3,
     value: 1630.21,
     change: '+$54.10 (3.4%) esta semana',
-    rangeStart: '24 JUN 2026',
-    rangeEnd: '30 JUN 2026',
-    labels: [24, 25, 26, 27, 28, 29, 30].map(jun),
+    rangeStart: '25 OCT 2026',
+    rangeEnd: '31 OCT 2026',
+    labels: [25, 26, 27, 28, 29, 30, 31].map(oct),
   },
   {
     id: '1M',
@@ -43,9 +43,9 @@ export const chartRanges: ChartRange[] = [
     darkFrom: 13,
     value: 1630.21,
     change: '+$128.40 (2.1%) hoy',
-    rangeStart: '01 JUN 2026',
-    rangeEnd: '30 JUN 2026',
-    labels: Array.from({ length: 27 }, (_, i) => jun(Math.round((i / 26) * 29) + 1)),
+    rangeStart: '01 OCT 2026',
+    rangeEnd: '31 OCT 2026',
+    labels: Array.from({ length: 27 }, (_, i) => oct(Math.round((i / 26) * 30) + 1)),
   },
   {
     id: '1Y',
@@ -96,6 +96,13 @@ export const assets: Asset[] = [
   },
   { id: 'trx', name: 'TRON', glyph: '▼', badgeClass: 'bg-[#EB0029]', glyphClass: 'text-[8px]', percent: 4 },
 ]
+
+/** Same headline total as the portfolio card — holdings USD = percent × this. */
+export const portfolioTotal = chartRanges[0].value
+
+/** Dollar amount invested in an asset from its portfolio share. */
+export const assetUsd = (percent: number, total = portfolioTotal): number =>
+  Math.round(total * (percent / 100) * 100) / 100
 
 /* ---- Spending categories card ---- */
 
