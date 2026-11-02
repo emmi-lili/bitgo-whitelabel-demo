@@ -60,8 +60,8 @@ export const contacts: Contact[] = [
 ]
 
 export const transactions: Transaction[] = [
-  { id: 'tx1', title: 'Salario', date: '25 may, 09:00', amount: 3200.0, direction: 'in' },
-  { id: 'tx2', title: 'Productos Apple', date: '24 may, 14:32', amount: 999.0, direction: 'out' },
-  { id: 'tx3', title: 'Spotify', date: '23 may, 08:12', amount: 9.99, direction: 'out' },
-  { id: 'tx4', title: 'Café', date: '22 may, 10:45', amount: 4.5, direction: 'out' },
+  { id: 'tx1', title: 'Salario', date: '28 oct, 09:00', amount: 3200.0, direction: 'in' },
+  { id: 'tx2', title: 'Productos Apple', date: '27 oct, 14:32', amount: 999.0, direction: 'out' },
+  { id: 'tx3', title: 'Spotify', date: '25 oct, 08:12', amount: 9.99, direction: 'out' },
+  { id: 'tx4', title: 'Café', date: '22 oct, 10:45', amount: 4.5, direction: 'out' },
 ]
