@@ -3,7 +3,7 @@ import { ChevronDownIcon } from './icons'
 
 export default function WalletHeader() {
   return (
-    <header className="pt-1 px-6 pb-2 flex items-center justify-between">
+    <header className="pt-5 px-6 pb-2 flex items-center justify-between">
       {/* Wallet Switcher Dropdown */}
       <button
         aria-label="Seleccionar cartera"
