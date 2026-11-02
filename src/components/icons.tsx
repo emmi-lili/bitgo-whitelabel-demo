@@ -118,6 +118,16 @@ export function WalletIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+/** Coin mark for the Staking dock tab */
+export function CoinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" {...props}>
+      <circle cx="12" cy="12" r="9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 7v10M9.5 9.5c.7-.8 1.6-1.1 2.5-1.1 1.5 0 2.5.8 2.5 2s-1 2-2.5 2h-1.2c-1.5 0-2.5.8-2.5 2s1 2 2.5 2c.9 0 1.8-.3 2.5-1.1" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function RewardsIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
