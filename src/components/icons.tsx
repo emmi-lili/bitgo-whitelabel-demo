@@ -155,3 +155,15 @@ export function ProfileIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+export function LogoutIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" {...props}>
+      <path
+        d="M15 12H4m0 0l3.5-3.5M4 12l3.5 3.5M9 7V6a2 2 0 012-2h7a2 2 0 012 2v12a2 2 0 01-2 2h-7a2 2 0 01-2-2v-1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
