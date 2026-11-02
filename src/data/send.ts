@@ -160,6 +160,7 @@ const ADDRESSES: Record<string, string> = {
   alvaro: '0x9F4e2D1c8B7a6E5f0D3c2B1a4F5e6D7c8B9a0E1f',
   rafael: '0x2B3c4D5e6F7a8B9c0D1e2F3a4B5c6D7e8F9a0B1c',
   adrili: '0x5C6d7E8f9A0b1C2d3E4f5A6b7C8d9E0f1A2b3C4d',
+  fernanda: '0x8A1b2C3d4E5f6A7b8C9d0E1f2A3b4C5d6E7f8A9b',
 }
 
 export const recipients: Recipient[] = contacts

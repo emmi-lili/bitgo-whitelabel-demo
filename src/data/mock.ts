@@ -57,6 +57,12 @@ export const contacts: Contact[] = [
     avatar: '/adrili.png',
     avatarClass: CIRCLE_CROP,
   },
+  {
+    id: 'fernanda',
+    name: 'Fernanda',
+    avatar: '/fer.png',
+    avatarClass: CIRCLE_CROP,
+  },
 ]
 
 export const transactions: Transaction[] = [
