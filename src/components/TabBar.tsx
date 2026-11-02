@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { SVGProps } from 'react'
 import type { Screen } from '../navigation'
-import { HomeIcon, CoinIcon, RewardsIcon, AnalyticsIcon, ProfileIcon } from './icons'
+import { HomeIcon, CoinIcon, RewardsIcon, AnalyticsIcon, ProfileIcon, LogoutIcon } from './icons'
 
 interface Tab {
   key: string
@@ -35,19 +35,30 @@ const TABS: Tab[] = [
 export default function TabBar({
   active,
   onNavigate,
+  onLogout,
 }: {
   active: Screen
   onNavigate: (screen: Screen) => void
+  onLogout: () => void
 }) {
   const [toast, setToast] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const timer = useRef<number | undefined>(undefined)
 
-  const activeIndex = Math.max(
+  const profileIndex = TABS.findIndex((t) => t.key === 'profile')
+  const screenIndex = Math.max(
     0,
     TABS.findIndex((t) => t.screen === active),
   )
+  // The sliding pill tracks the profile tab while its menu is open.
+  const activeIndex = menuOpen ? profileIndex : screenIndex
 
   const handle = (tab: Tab) => {
+    if (tab.key === 'profile') {
+      setMenuOpen((v) => !v)
+      return
+    }
+    setMenuOpen(false)
     if (tab.screen) {
       onNavigate(tab.screen)
       return
@@ -59,6 +70,42 @@ export default function TabBar({
 
   return (
     <nav aria-label="Navegación principal" className="absolute bottom-5 inset-x-4 z-40">
+      {/* Tap-away backdrop for the profile menu */}
+      {menuOpen && (
+        <button
+          aria-label="Cerrar menú"
+          type="button"
+          onClick={() => setMenuOpen(false)}
+          className="fixed inset-0 z-0 cursor-default"
+        />
+      )}
+
+      {/* Profile menu */}
+      {menuOpen && (
+        <div
+          role="menu"
+          className="absolute bottom-[74px] right-0 z-10 w-56 bg-white rounded-3xl card-shadow border border-gray-100 p-2 origin-bottom-right"
+        >
+          <div className="px-3 pt-1.5 pb-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+            Sesión demo
+          </div>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuOpen(false)
+              onLogout()
+            }}
+            className="w-full flex items-center gap-3 px-3 py-3 rounded-2xl text-left hover:bg-red-50 active:scale-[0.98] transition"
+          >
+            <span className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center">
+              <LogoutIcon className="w-5 h-5 text-red-500" />
+            </span>
+            <span className="text-[14px] font-bold text-red-500">Cerrar sesión</span>
+          </button>
+        </div>
+      )}
+
       {toast && (
         <div
           role="status"
@@ -81,8 +128,9 @@ export default function TabBar({
         </div>
 
         {TABS.map((tab) => {
-          const isActive = tab.screen === active
-          const built = Boolean(tab.screen)
+          const isActive =
+            tab.key === 'profile' ? menuOpen : tab.screen === active && !menuOpen
+          const built = Boolean(tab.screen) || tab.key === 'profile'
           return (
             <button
               key={tab.key}
