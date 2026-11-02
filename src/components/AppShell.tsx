@@ -11,6 +11,7 @@ import SendScreen from './send/SendScreen'
 import QuickSendScreen from './send/QuickSendScreen'
 import ReceiveScreen from './receive/ReceiveScreen'
 import BuyScreen from './buy/BuyScreen'
+import KycFlow from './kyc/KycFlow'
 
 /** Horizontal position of each tab panel on the shared track. */
 const TRACK_INDEX = { home: 0, staking: 1, analytics: 2 } as const
@@ -31,6 +32,19 @@ export default function AppShell() {
   const [quickSession, setQuickSession] = useState(0)
   const [receiveOpen, setReceiveOpen] = useState(false)
   const [buyOpen, setBuyOpen] = useState(false)
+  const [kycDone, setKycDone] = useState(false)
+  const [session, setSession] = useState(0)
+
+  const logout = () => {
+    setSendOpen(false)
+    setQuickSendOpen(false)
+    setReceiveOpen(false)
+    setBuyOpen(false)
+    setTab('home')
+    setKycDone(false)
+    // Bump the key so the KYC gate remounts from a clean slate.
+    setSession((n) => n + 1)
+  }
 
   const openQuickSend = (recipient: Recipient | null = null) => {
     setQuickRecipient(recipient)
@@ -100,7 +114,7 @@ export default function AppShell() {
         </div>
 
         {/* Persistent tab bar + home indicator */}
-        <TabBar active={tab} onNavigate={navigate} />
+        <TabBar active={tab} onNavigate={navigate} onLogout={logout} />
         <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-neutral-400/70 rounded-full z-50 pointer-events-none" />
 
         {/* Send: slides over everything */}
@@ -160,6 +174,20 @@ export default function AppShell() {
           <div className="absolute -top-24 -left-20 w-72 h-72 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -top-24 -right-20 w-72 h-72 bg-fuchsia-100/50 rounded-full blur-3xl pointer-events-none" />
           <BuyScreen onClose={() => setBuyOpen(false)} />
+          <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-neutral-400/70 rounded-full z-50 pointer-events-none" />
+        </div>
+
+        {/* KYC gate: sits above everything on entry, slides down to reveal the wallet */}
+        <div
+          className={`absolute inset-0 z-[80] bg-[#F4F5F8] overflow-hidden ease-[var(--screen-ease)] ${
+            kycDone ? 'translate-y-full pointer-events-none' : 'translate-y-0'
+          }`}
+          style={{ transitionProperty: 'transform', transitionDuration: 'var(--screen-dur)' }}
+          aria-hidden={kycDone}
+        >
+          <div className="absolute -top-24 -left-20 w-72 h-72 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-20 w-72 h-72 bg-fuchsia-100/50 rounded-full blur-3xl pointer-events-none" />
+          <KycFlow key={session} onComplete={() => setKycDone(true)} />
           <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-neutral-400/70 rounded-full z-50 pointer-events-none" />
         </div>
       </div>
