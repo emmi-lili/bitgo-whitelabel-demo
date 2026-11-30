@@ -130,7 +130,7 @@ export default function TabBar({
             transitionDuration: '350ms',
           }}
         >
-          <span className="w-11 h-11 bg-[#121316] rounded-full shadow-md" />
+          <span className="w-11 h-11 bg-brand rounded-full shadow-md" />
         </div>
 
         {TABS.map((tab) => {

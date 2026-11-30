@@ -14,6 +14,10 @@ export default {
         pillBg: '#E9EBEF',
         /** Single success/positive token used app-wide */
         success: '#1FAF53',
+        /** Centaurus brand navy — dark surfaces & primary actions */
+        brand: '#08295f',
+        /** Lighter navy for hover/active states on brand surfaces */
+        brandHi: '#0d3a82',
       },
       fontFamily: {
         sans: [

@@ -36,7 +36,7 @@ export default function DotMatrixChart({ range, selected, onSelect }: DotMatrixC
                 <span
                   key={dot}
                   className={`w-[4.5px] h-[4.5px] rounded-full transition-colors group-hover:opacity-60 ${
-                    isSelected ? 'bg-success' : dark ? 'bg-neutral-900' : 'bg-neutral-300'
+                    isSelected ? 'bg-success' : dark ? 'bg-brand' : 'bg-neutral-300'
                   }`}
                 />
               ))}
