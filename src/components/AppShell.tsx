@@ -6,6 +6,7 @@ import type { Recipient } from '../data/send'
 import TabBar from './TabBar'
 import HomeScreen from './HomeScreen'
 import StakingScreen from './staking/StakingScreen'
+import InvestScreen from './invest/InvestScreen'
 import AnalyticsScreen from './analytics/AnalyticsScreen'
 import SendScreen from './send/SendScreen'
 import QuickSendScreen from './send/QuickSendScreen'
@@ -13,14 +14,15 @@ import ReceiveScreen from './receive/ReceiveScreen'
 import BuyScreen from './buy/BuyScreen'
 
 /** Horizontal position of each tab panel on the shared track. */
-const TRACK_INDEX = { home: 0, staking: 1, analytics: 2 } as const
+const TRACK_INDEX = { home: 0, staking: 1, invest: 2, analytics: 3 } as const
 type Tab = keyof typeof TRACK_INDEX
-const PANEL_PCT = 100 / 3
+const PANEL_COUNT = Object.keys(TRACK_INDEX).length
+const PANEL_PCT = 100 / PANEL_COUNT
 
 /**
  * The whole app is one surface. A single device frame holds a persistent tab
- * bar/home indicator; Home, Staking and Analytics are always mounted on one
- * track that slides via transform; Send slides in over everything. Because
+ * bar/home indicator; Home, Staking, Inversión and Analytics are always mounted
+ * on one track that slides via transform; Send slides in over everything. Because
  * nothing remounts, every transition glides.
  */
 export default function AppShell() {
@@ -82,14 +84,15 @@ export default function AppShell() {
         {/* Sliding track: Home + Staking + Analytics, always mounted */}
         <div className="relative flex-1 overflow-hidden">
           <div
-            className="flex h-full w-[300%] ease-[var(--screen-ease)]"
+            className="flex h-full ease-[var(--screen-ease)]"
             style={{
+              width: `${PANEL_COUNT * 100}%`,
               transform: `translateX(-${TRACK_INDEX[tab] * PANEL_PCT}%)`,
               transitionProperty: 'transform',
               transitionDuration: 'var(--screen-dur)',
             }}
           >
-            <div className="w-1/3 h-full">
+            <div className="w-1/4 h-full">
               <HomeScreen
                 onSend={() => setSendOpen(true)}
                 onReceive={() => setReceiveOpen(true)}
@@ -98,10 +101,13 @@ export default function AppShell() {
                 onQuickSendAdd={() => openQuickSend(null)}
               />
             </div>
-            <div className="w-1/3 h-full">
+            <div className="w-1/4 h-full">
               <StakingScreen />
             </div>
-            <div className="w-1/3 h-full">
+            <div className="w-1/4 h-full">
+              <InvestScreen />
+            </div>
+            <div className="w-1/4 h-full">
               <AnalyticsScreen />
             </div>
           </div>

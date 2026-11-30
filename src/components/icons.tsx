@@ -128,6 +128,16 @@ export function CoinIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+/** Growth chart for the Inversión dock tab */
+export function InvestIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" {...props}>
+      <path d="M4 19V5m0 14h16" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 15l4-4 3 3 5-6m0 0h-3.5m3.5 0v3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function RewardsIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg fill="currentColor" viewBox="0 0 24 24" {...props}>

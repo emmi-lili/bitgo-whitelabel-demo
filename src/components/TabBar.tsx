@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { SVGProps } from 'react'
 import type { Screen } from '../navigation'
-import { HomeIcon, CoinIcon, RewardsIcon, AnalyticsIcon, ProfileIcon, LogoutIcon } from './icons'
+import { HomeIcon, CoinIcon, InvestIcon, AnalyticsIcon, ProfileIcon, LogoutIcon } from './icons'
 
 interface Tab {
   key: string
@@ -21,7 +21,13 @@ const TABS: Tab[] = [
     iconClass: 'w-5 h-5 stroke-[2] fill-none',
     screen: 'staking',
   },
-  { key: 'rewards', label: 'Recompensas', Icon: RewardsIcon, iconClass: 'w-5 h-5 fill-current' },
+  {
+    key: 'invest',
+    label: 'Inversión',
+    Icon: InvestIcon,
+    iconClass: 'w-5 h-5 stroke-[2] fill-none',
+    screen: 'invest',
+  },
   {
     key: 'analytics',
     label: 'Analíticas',
