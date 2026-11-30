@@ -16,7 +16,7 @@ export interface Transaction {
   direction: 'in' | 'out'
 }
 
-export const walletName = 'Wallet'
+export const walletName = 'Centaurus'
 
 export const balance = 1630.21
 
