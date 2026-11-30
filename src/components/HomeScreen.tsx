@@ -5,19 +5,11 @@ import ActionButtons from './ActionButtons'
 import ReferralBanner from './ReferralBanner'
 import Transactions from './Transactions'
 
-export default function HomeScreen({
-  onSend,
-  onReceive,
-  onBuy,
-}: {
-  onSend: () => void
-  onReceive: () => void
-  onBuy: () => void
-}) {
+export default function HomeScreen({ onBuy }: { onBuy: () => void }) {
   return (
     <Panel header={<WalletHeader />}>
       <BalanceHero />
-      <ActionButtons onSend={onSend} onReceive={onReceive} onBuy={onBuy} />
+      <ActionButtons onBuy={onBuy} />
       <ReferralBanner />
       <Transactions />
     </Panel>

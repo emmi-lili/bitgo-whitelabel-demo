@@ -5,8 +5,6 @@ import HomeScreen from './HomeScreen'
 import StakingScreen from './staking/StakingScreen'
 import InvestScreen from './invest/InvestScreen'
 import AnalyticsScreen from './analytics/AnalyticsScreen'
-import SendScreen from './send/SendScreen'
-import ReceiveScreen from './receive/ReceiveScreen'
 import BuyScreen from './buy/BuyScreen'
 
 /** Horizontal position of each tab panel on the shared track. */
@@ -23,32 +21,18 @@ const PANEL_PCT = 100 / PANEL_COUNT
  */
 export default function AppShell() {
   const [tab, setTab] = useState<Tab>('home')
-  const [sendOpen, setSendOpen] = useState(false)
-  const [receiveOpen, setReceiveOpen] = useState(false)
   const [buyOpen, setBuyOpen] = useState(false)
 
   const logout = () => {
-    setSendOpen(false)
-    setReceiveOpen(false)
     setBuyOpen(false)
     setTab('home')
   }
 
   const navigate = (screen: Screen) => {
-    if (screen === 'send') {
-      setSendOpen(true)
-      return
-    }
-    if (screen === 'receive') {
-      setReceiveOpen(true)
-      return
-    }
     if (screen === 'buy') {
       setBuyOpen(true)
       return
     }
-    setSendOpen(false)
-    setReceiveOpen(false)
     setBuyOpen(false)
     if (screen in TRACK_INDEX) setTab(screen as Tab)
   }
@@ -73,11 +57,7 @@ export default function AppShell() {
             }}
           >
             <div className="w-1/4 h-full">
-              <HomeScreen
-                onSend={() => setSendOpen(true)}
-                onReceive={() => setReceiveOpen(true)}
-                onBuy={() => setBuyOpen(true)}
-              />
+              <HomeScreen onBuy={() => setBuyOpen(true)} />
             </div>
             <div className="w-1/4 h-full">
               <StakingScreen />
@@ -94,34 +74,6 @@ export default function AppShell() {
         {/* Persistent tab bar + home indicator */}
         <TabBar active={tab} onNavigate={navigate} onLogout={logout} />
         <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-neutral-400/70 rounded-full z-50 pointer-events-none" />
-
-        {/* Send: slides over everything */}
-        <div
-          className={`absolute inset-0 z-[60] bg-[#F4F5F8] overflow-hidden ease-[var(--screen-ease)] ${
-            sendOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
-          }`}
-          style={{ transitionProperty: 'transform', transitionDuration: 'var(--screen-dur)' }}
-          aria-hidden={!sendOpen}
-        >
-          <div className="absolute -top-24 -left-20 w-72 h-72 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -top-24 -right-20 w-72 h-72 bg-fuchsia-100/50 rounded-full blur-3xl pointer-events-none" />
-          <SendScreen onClose={() => setSendOpen(false)} />
-          <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-neutral-400/70 rounded-full z-50 pointer-events-none" />
-        </div>
-
-        {/* Receive: slides over everything */}
-        <div
-          className={`absolute inset-0 z-[60] bg-[#F4F5F8] overflow-hidden ease-[var(--screen-ease)] ${
-            receiveOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
-          }`}
-          style={{ transitionProperty: 'transform', transitionDuration: 'var(--screen-dur)' }}
-          aria-hidden={!receiveOpen}
-        >
-          <div className="absolute -top-24 -left-20 w-72 h-72 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -top-24 -right-20 w-72 h-72 bg-fuchsia-100/50 rounded-full blur-3xl pointer-events-none" />
-          <ReceiveScreen onClose={() => setReceiveOpen(false)} />
-          <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-neutral-400/70 rounded-full z-50 pointer-events-none" />
-        </div>
 
         {/* Buy: slides over everything */}
         <div
