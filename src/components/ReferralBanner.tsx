@@ -10,7 +10,7 @@ export default function ReferralBanner() {
         {/* Text Content & CTA */}
         <div className="z-10 max-w-[58%]">
           <h2 className="text-[15px] font-bold leading-snug tracking-tight text-white mb-3">
-            Demo oficial de BitGo para Felaban 2026
+            Demo oficial de Centaurus 2026
           </h2>
           <a
             href={BITGO_DEVELOPERS_URL}
