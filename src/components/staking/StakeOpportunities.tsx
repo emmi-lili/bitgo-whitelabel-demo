@@ -55,7 +55,7 @@ function OpportunityCard({ asset }: { asset: StakeAsset }) {
           type="button"
           onClick={stake}
           disabled={!canStake || busy}
-          className="h-9 px-4 rounded-full bg-[#121316] text-white text-[12.5px] font-bold hover:bg-neutral-800 active:scale-95 transition disabled:opacity-35 disabled:pointer-events-none"
+          className="h-9 px-4 rounded-full bg-brand text-white text-[12.5px] font-bold hover:bg-brandHi active:scale-95 transition disabled:opacity-35 disabled:pointer-events-none"
         >
           {busy ? 'Staking…' : canStake ? 'Hacer stake' : 'Sin saldo'}
         </button>

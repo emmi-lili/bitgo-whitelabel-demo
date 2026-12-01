@@ -7,7 +7,7 @@ import {
 
 export default function StakingSummary() {
   return (
-    <section className="bg-[#0E0F12] text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
+    <section className="bg-brand text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
       <div className="absolute -top-10 -right-8 w-36 h-36 bg-success/20 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -bottom-12 -left-6 w-28 h-28 bg-fuchsia-400/15 rounded-full blur-2xl pointer-events-none" />
 

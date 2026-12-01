@@ -66,7 +66,7 @@ export default function AssetAllocation() {
               </div>
               <div className="w-full bg-neutral-200 h-2.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-neutral-900 h-full rounded-full transition-[width] duration-700 ease-out"
+                  className="bg-brand h-full rounded-full transition-[width] duration-700 ease-out"
                   style={{ width: shown ? `${(asset.percent / MAX_PERCENT) * 100}%` : '0%' }}
                 />
               </div>

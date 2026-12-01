@@ -16,7 +16,7 @@ export interface Transaction {
   direction: 'in' | 'out'
 }
 
-export const walletName = 'Wallet'
+export const walletName = 'Centaurus'
 
 export const balance = 1630.21
 
@@ -66,8 +66,9 @@ export const contacts: Contact[] = [
 ]
 
 export const transactions: Transaction[] = [
-  { id: 'tx1', title: 'Salario', date: '28 oct, 09:00', amount: 3200.0, direction: 'in' },
-  { id: 'tx2', title: 'Productos Apple', date: '27 oct, 14:32', amount: 999.0, direction: 'out' },
-  { id: 'tx3', title: 'Spotify', date: '25 oct, 08:12', amount: 9.99, direction: 'out' },
-  { id: 'tx4', title: 'Café', date: '22 oct, 10:45', amount: 4.5, direction: 'out' },
+  { id: 'tx1', title: 'Inversión en Bitcoin', date: '28 nov, 09:14', amount: 500.0, direction: 'out' },
+  { id: 'tx2', title: 'Inversión en Cripto Balanceado', date: '26 nov, 16:40', amount: 820.0, direction: 'out' },
+  { id: 'tx3', title: 'Rendimiento DeFi Blue Chip', date: '24 nov, 11:05', amount: 37.25, direction: 'in' },
+  { id: 'tx4', title: 'Inversión en Ethereum', date: '21 nov, 10:45', amount: 300.0, direction: 'out' },
+  { id: 'tx5', title: 'Recompensa de staking SOL', date: '18 nov, 08:30', amount: 12.6, direction: 'in' },
 ]

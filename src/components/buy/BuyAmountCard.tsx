@@ -102,7 +102,7 @@ export default function BuyAmountCard({
             onClick={() => setByPercent(pct)}
             className={`py-2 rounded-xl text-xs font-bold active:scale-95 transition ${
               activePct === pct
-                ? 'bg-neutral-900 text-white shadow-sm'
+                ? 'bg-brand text-white shadow-sm'
                 : 'bg-[#F6F7FA] text-neutral-700 hover:bg-neutral-200'
             }`}
           >
@@ -114,8 +114,8 @@ export default function BuyAmountCard({
           onClick={() => setByPercent(100)}
           className={`py-2 rounded-xl text-xs font-bold active:scale-95 transition ${
             activePct === 100
-              ? 'bg-neutral-900 text-white shadow-sm ring-2 ring-neutral-900/20'
-              : 'bg-neutral-900 text-white shadow-sm hover:bg-neutral-800'
+              ? 'bg-brand text-white shadow-sm ring-2 ring-brand/20'
+              : 'bg-brand text-white shadow-sm hover:bg-brandHi'
           }`}
         >
           MAX
